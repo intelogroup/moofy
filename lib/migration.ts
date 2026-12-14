@@ -7,7 +7,7 @@ export class MigrationService {
   constructor() {
     // Use hardcoded values for now since environment variables are not working in this context
     const supabaseUrl = 'https://zvtvbbrdtquoyxyngclr.supabase.co';
-    const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2dHZiYnJkdHF1b3l4eW5nY2xyIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1ODgxNzIyNywiZXhwIjoyMDc0MzkzMjI3fQ.q73xGuaRUOb1PzpFAumSj724qVM3DspY9-s8IcByRMM';
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
 
     if (!supabaseUrl || !serviceRoleKey) {
       throw new Error('Missing Supabase credentials for migration');
